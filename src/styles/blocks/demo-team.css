@@ -48,6 +48,11 @@
 	width: 100%;
 }
 
+.demo-team__grid--single {
+	grid-template-columns: minmax(0, 720px);
+	justify-content: center;
+}
+
 .demo-member {
 	display: flex;
 	gap: 28px;
