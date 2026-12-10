@@ -165,17 +165,6 @@ const LEADS_URL =
 			</div>
 		</form>
 
-		<div class="demo-form__success" data-form-success hidden>
-			<span class="demo-form__success-icon" aria-hidden="true">
-				<svg width="24" height="24" viewBox="0 0 24 24">
-					<path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-				</svg>
-			</span>
-			<div class="demo-form__success-text">
-				<span class="demo-form__success-title">Got it. Talk soon.</span>
-				<span class="demo-form__success-body">Your note's on the way to Neville. Expect a reply the same day — a real one, from a real human.</span>
-			</div>
-		</div>
 
 		<div class="demo-contact__rule" aria-hidden="true"></div>
 
@@ -195,6 +184,29 @@ const LEADS_URL =
 	</aside>
 </section>
 
+<div class="toast" data-form-toast role="status" aria-live="polite">
+	<span class="toast__icon" aria-hidden="true">
+		<svg width="20" height="20" viewBox="0 0 20 20">
+			<path
+				d="M4 10l4 4 8-8"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2.2"
+				stroke-linecap="round"
+				stroke-linejoin="round"></path>
+		</svg>
+	</span>
+	<div class="toast__text">
+		<span class="toast__title">Got it. Talk soon.</span>
+		<span class="toast__body">Your note's on the way to Neville. He'll reply the same day.</span>
+	</div>
+	<button type="button" class="toast__close" aria-label="Dismiss" data-toast-close>
+		<svg width="12" height="12" viewBox="0 0 12 12">
+			<path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+		</svg>
+	</button>
+</div>
+
 <script is:inline>
 	(function () {
 		const form = document.querySelector("[data-interest-form]");
@@ -202,7 +214,21 @@ const LEADS_URL =
 		const endpoint = form.dataset.leadsUrl;
 		const submit = form.querySelector("[data-submit]");
 		const banner = form.querySelector("[data-form-banner]");
-		const success = document.querySelector("[data-form-success]");
+		const toast = document.querySelector("[data-form-toast]");
+		const toastClose = document.querySelector("[data-toast-close]");
+		let toastTimer = null;
+
+		function showToast() {
+			if (!toast) return;
+			toast.classList.add("toast--show");
+			clearTimeout(toastTimer);
+			toastTimer = setTimeout(hideToast, 6000);
+		}
+		function hideToast() {
+			toast?.classList.remove("toast--show");
+			clearTimeout(toastTimer);
+		}
+		toastClose?.addEventListener("click", hideToast);
 
 		const COOLDOWN_MS = 60_000;
 		let lastSubmit = 0;
@@ -295,9 +321,8 @@ const LEADS_URL =
 				} catch {}
 
 				if (res.ok && json.status === "success") {
-					form.hidden = true;
-					success.hidden = false;
-					success.scrollIntoView({ behavior: "smooth", block: "nearest" });
+					form.reset();
+					showToast();
 					return;
 				}
 

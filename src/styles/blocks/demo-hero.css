@@ -651,49 +651,98 @@
 	cursor: not-allowed;
 }
 
-/* ---------- Success state ---------- */
+/* ---------- Success toast ---------- */
 
-.demo-form__success {
+.toast {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 1000;
 	display: flex;
 	align-items: flex-start;
-	gap: 16px;
-	padding: 24px;
-	background: color-mix(in srgb, var(--color-feature-mint) 10%, var(--color-surface));
-	border: 1px solid color-mix(in srgb, var(--color-feature-mint) 35%, transparent);
+	gap: 14px;
+	width: min(380px, calc(100vw - 32px));
+	padding: 16px 18px;
+	background: var(--color-ink);
+	border: 1px solid color-mix(in srgb, var(--color-feature-mint) 35%, rgb(255 255 255 / 10%));
 	border-radius: 14px;
+	box-shadow: 0 30px 60px -20px rgb(10 10 11 / 50%);
+	color: #fff;
+	transform: translateY(16px);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 200ms ease, transform 200ms ease;
 }
 
-.demo-form__success-icon {
+.toast--show {
+	transform: translateY(0);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.toast__icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 40px;
-	height: 40px;
+	width: 32px;
+	height: 32px;
 	background: var(--color-feature-mint);
 	border-radius: var(--radius-pill);
 	color: #fff;
 	flex-shrink: 0;
 }
 
-.demo-form__success-text {
+.toast__text {
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	gap: 4px;
+	flex: 1;
+	min-width: 0;
 }
 
-.demo-form__success-title {
+.toast__title {
 	font-family: var(--font-display);
-	font-size: 20px;
+	font-size: 15px;
 	font-weight: var(--font-weight-semibold);
 	line-height: 100%;
-	color: var(--color-ink);
+	color: #fff;
 }
 
-.demo-form__success-body {
+.toast__body {
 	font-family: var(--font-body);
-	font-size: 14px;
-	line-height: 150%;
-	color: var(--color-ink-muted);
+	font-size: 13px;
+	line-height: 140%;
+	color: rgb(255 255 255 / 75%);
+}
+
+.toast__close {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	background: transparent;
+	border: none;
+	border-radius: 6px;
+	color: rgb(255 255 255 / 55%);
+	cursor: pointer;
+	padding: 0;
+	flex-shrink: 0;
+	transition: background 120ms ease, color 120ms ease;
+}
+
+.toast__close:hover {
+	background: rgb(255 255 255 / 10%);
+	color: #fff;
+}
+
+@media (width <= 480px) {
+	.toast {
+		right: 16px;
+		left: 16px;
+		bottom: 16px;
+		width: auto;
+	}
 }
 
 /* ---------- Rather talk? alt row ---------- */
