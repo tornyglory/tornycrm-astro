@@ -149,3 +149,51 @@
 .footer__legal-link:hover {
 	color: #fff;
 }
+
+/* ---------- Slim footer ---------- */
+
+.footer--slim {
+	padding: 24px 72px;
+	gap: 0;
+}
+
+.footer__slim-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	width: 100%;
+	max-width: 1296px;
+	margin: 0 auto;
+}
+
+.footer--slim .footer__status {
+	margin-top: 0;
+	padding: 6px 12px;
+	font-size: 10px;
+	line-height: 12px;
+}
+
+.footer__slim-meta {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
+@media (width <= 768px) {
+	.footer--slim {
+		padding: 20px 20px;
+	}
+
+	.footer__slim-row {
+		flex-direction: column;
+		gap: 14px;
+		align-items: flex-start;
+	}
+
+	.footer__slim-meta {
+		width: 100%;
+		justify-content: space-between;
+		gap: 12px;
+	}
+}

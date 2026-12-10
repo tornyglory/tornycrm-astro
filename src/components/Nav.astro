@@ -16,14 +16,12 @@ const { variant = "on-dark" } = Astro.props;
 			<li><a href="/website-builder" class="nav__link">Website builder</a></li>
 			<li><a href="/venue-hire" class="nav__link">Venue hire</a></li>
 			<li><a href="/pricing" class="nav__link">Pricing</a></li>
-			<li><a href="/#platform" class="nav__link">Platform</a></li>
-			<li><a href="/resources" class="nav__link">Resources</a></li>
 		</ul>
 	</div>
 	<div class="nav__right">
 		<a href="https://app.torny.pro/" class="nav__login">Log in</a>
 		<a href="/demo" class={`btn btn--sm ${variant === "on-dark" ? "btn--outline-light" : "btn--outline-dark"}`}>Book a demo</a>
-		<a href="https://app.torny.pro/" class={`btn btn--sm ${variant === "on-dark" ? "btn--primary" : "btn--dark"}`}>Start free trial →</a>
+		<a href="/demo" class={`btn btn--sm ${variant === "on-dark" ? "btn--primary" : "btn--dark"}`}>Contact the team →</a>
 		<button
 			type="button"
 			class="nav__burger"
@@ -68,10 +66,6 @@ const { variant = "on-dark" } = Astro.props;
 				Pricing
 				<span class="nav-menu__link-arrow" aria-hidden="true">→</span>
 			</a>
-			<a href="/resources" class="nav-menu__link">
-				Resources
-				<span class="nav-menu__link-arrow" aria-hidden="true">→</span>
-			</a>
 			<a href="https://app.torny.pro/" class="nav-menu__link nav-menu__link--muted">
 				Log in
 				<span class="nav-menu__link-arrow" aria-hidden="true">→</span>
@@ -80,7 +74,7 @@ const { variant = "on-dark" } = Astro.props;
 
 		<div class="nav-menu__cta">
 			<a href="/demo" class="btn btn--outline-light">Book a demo</a>
-			<a href="https://app.torny.pro/" class="btn btn--primary">Start free trial →</a>
+			<a href="/demo" class="btn btn--primary">Contact the team →</a>
 		</div>
 
 		<footer class="nav-menu__foot">

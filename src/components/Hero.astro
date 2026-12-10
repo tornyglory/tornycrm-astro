@@ -25,8 +25,8 @@ import Nav from "./Nav.astro";
 			</p>
 
 			<div class="hero__actions">
-				<a href="https://app.torny.pro/" class="btn btn--primary">Start free trial</a>
-				<a href="/demo" class="btn btn--ghost-light">Book a demo →</a>
+				<a href="/demo" class="btn btn--primary">Contact the team</a>
+				<a href="https://www.naenaebowls.nz/" target="_blank" rel="noopener" class="btn btn--ghost-light">See it live →</a>
 				<span class="hero__note">
 					<span class="hero__note-dot" aria-hidden="true"></span>
 					Live in 2 weeks · No credit card
@@ -35,38 +35,45 @@ import Nav from "./Nav.astro";
 		</div>
 	</div>
 
-	<aside class="hero__card" aria-label="Live club dashboard preview">
+	<aside class="hero__card" aria-label="Naenae Bowling Club on Torny">
 		<div class="hero__card-head">
 			<div class="hero__card-brand">
-				<span class="hero__card-badge" aria-hidden="true">TC</span>
-				<span class="hero__card-brand-name">Thorndon Club</span>
+				<span class="hero__card-badge" aria-hidden="true">NB</span>
+				<span class="hero__card-brand-name">Naenae Bowling Club</span>
 			</div>
 			<span class="hero__card-status">Live now</span>
 		</div>
 
 		<div class="hero__card-rule" aria-hidden="true"></div>
 
-		<div class="hero__card-stats">
-			<div class="hero__card-stat">
-				<span class="hero__card-stat-label">Venue hire · wk</span>
-				<span class="hero__card-stat-value">$18.4k</span>
-				<span class="hero__card-stat-delta">+42% vs last wk</span>
-			</div>
-			<div class="hero__card-stat">
-				<span class="hero__card-stat-label">Catering packages</span>
-				<span class="hero__card-stat-value">14</span>
-				<span class="hero__card-stat-delta">8 corporate · 6 private</span>
-			</div>
-		</div>
+		<ul class="hero__card-modules">
+			<li class="hero__card-module">
+				<span class="hero__card-module-dot" aria-hidden="true"></span>
+				<span class="hero__card-module-name">Website builder</span>
+				<span class="hero__card-module-meta">naenaebowls.nz</span>
+			</li>
+			<li class="hero__card-module">
+				<span class="hero__card-module-dot" aria-hidden="true"></span>
+				<span class="hero__card-module-name">Venue hire wizard</span>
+				<span class="hero__card-module-meta">3 steps · deposit</span>
+			</li>
+			<li class="hero__card-module">
+				<span class="hero__card-module-dot" aria-hidden="true"></span>
+				<span class="hero__card-module-name">Catering packages</span>
+				<span class="hero__card-module-meta">per-guest</span>
+			</li>
+			<li class="hero__card-module">
+				<span class="hero__card-module-dot" aria-hidden="true"></span>
+				<span class="hero__card-module-name">Tournaments &amp; membership</span>
+				<span class="hero__card-module-meta">CRM</span>
+			</li>
+		</ul>
 
 		<div class="hero__card-rule" aria-hidden="true"></div>
 
-		<div class="hero__card-event">
-			<span class="hero__card-event-bar" aria-hidden="true"></span>
-			<div>
-				<div class="hero__card-event-title">Hinton 60th · Ballroom lease</div>
-				<div class="hero__card-event-meta">Sat 10:00 · 80 pax · $5,440 paid</div>
-			</div>
-		</div>
+		<a href="https://www.naenaebowls.nz/" target="_blank" rel="noopener" class="hero__card-cta">
+			See the live club site
+			<span aria-hidden="true">→</span>
+		</a>
 	</aside>
 </section>

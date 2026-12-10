@@ -198,6 +198,69 @@
 	color: var(--color-feature-mint);
 }
 
+.hero__card-modules {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.hero__card-module {
+	display: grid;
+	grid-template-columns: 8px 1fr auto;
+	align-items: center;
+	gap: 10px;
+}
+
+.hero__card-module-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: var(--radius-pill);
+	background: var(--color-feature-mint);
+	flex-shrink: 0;
+}
+
+.hero__card-module-name {
+	font-family: var(--font-body);
+	font-size: 13px;
+	font-weight: var(--font-weight-semibold);
+	line-height: 100%;
+	color: #fff;
+}
+
+.hero__card-module-meta {
+	font-family: var(--font-mono);
+	font-size: 10px;
+	letter-spacing: 0.06em;
+	line-height: 100%;
+	text-transform: uppercase;
+	color: rgb(255 255 255 / 45%);
+}
+
+.hero__card-cta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 14px;
+	background: rgb(255 255 255 / 6%);
+	border: 1px solid rgb(255 255 255 / 10%);
+	border-radius: 10px;
+	font-family: var(--font-body);
+	font-size: 13px;
+	font-weight: var(--font-weight-semibold);
+	line-height: 100%;
+	color: #fff;
+	text-decoration: none;
+	transition: background 120ms ease, border-color 120ms ease;
+}
+
+.hero__card-cta:hover {
+	background: rgb(255 255 255 / 12%);
+	border-color: rgb(255 255 255 / 20%);
+}
+
 .hero__card-event {
 	display: flex;
 	align-items: center;

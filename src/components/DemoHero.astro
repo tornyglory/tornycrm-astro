@@ -1,24 +1,9 @@
 ---
 import Nav from "./Nav.astro";
 
-const days = [
-	{ dow: "Mon", num: "03", state: "full" },
-	{ dow: "Tue", num: "04", state: "" },
-	{ dow: "Wed", num: "05", state: "selected" },
-	{ dow: "Thu", num: "06", state: "" },
-	{ dow: "Fri", num: "07", state: "" },
-	{ dow: "Sat", num: "08", state: "full" },
-	{ dow: "Sun", num: "09", state: "full" },
-];
-
-const slots = [
-	{ time: "9:00 am", span: "9:00–9:30", state: "" },
-	{ time: "10:00 am", span: "10:00–10:30", state: "selected" },
-	{ time: "11:30 am", span: "11:30–12:00", state: "" },
-	{ time: "1:00 pm", span: "1:00–1:30", state: "" },
-	{ time: "2:30 pm", span: "2:30–3:00", state: "" },
-	{ time: "4:00 pm", span: "4:00–4:30", state: "" },
-];
+const LEADS_URL =
+	import.meta.env.PUBLIC_LEADS_URL ||
+	"https://3bfzzgh3e6r5rr6vwi6a6l2uni0mfrmq.lambda-url.ap-southeast-2.on.aws/";
 ---
 
 <Nav variant="on-light" />
@@ -27,15 +12,15 @@ const slots = [
 	<div class="demo-hero__lead">
 		<span class="demo-hero__chip">
 			<span class="demo-hero__chip-dot" aria-hidden="true"></span>
-			Book a demo
+			Contact the team
 		</span>
 		<h1 class="demo-hero__headline">
 			Half an hour,<br />
 			<span class="demo-hero__headline-soft">one proper look.</span>
 		</h1>
 		<p class="demo-hero__body">
-			Grab a time, grab your treasurer, and we'll walk your club through Torny on screen — using your actual venue
-			packages, your actual member list. No slides, no sales script, no pressure.
+			Grab your committee, give me a ring or an email, and we'll walk your club through Torny on screen — using your
+			actual venue packages, your actual member list. No slides, no sales script, no pressure.
 		</p>
 
 		<div class="demo-hero__trust">
@@ -90,62 +75,252 @@ const slots = [
 		</div>
 	</div>
 
-	<aside class="demo-hero__scheduler" aria-label="Pick a time for your demo">
-		<div class="demo-hero__sched-head">
-			<div class="demo-hero__sched-brand">
-				<span class="demo-hero__sched-brand-mark" aria-hidden="true">T</span>
-				<div class="demo-hero__sched-brand-text">
-					<div class="demo-hero__sched-title">Pick a time this week</div>
-					<div class="demo-hero__sched-meta">Nov · 30 min · screen-share</div>
-				</div>
+	<aside class="demo-contact" aria-label="Register your interest">
+		<div class="demo-contact__head">
+			<span class="demo-contact__avatar" aria-hidden="true">NR</span>
+			<div class="demo-contact__identity">
+				<div class="demo-contact__name">Neville Rodda</div>
+				<div class="demo-contact__role">Founder · Torny</div>
 			</div>
-			<span class="demo-hero__sched-tz">
-				<span class="demo-hero__sched-tz-dot" aria-hidden="true"></span>
-				Pacific/Auckland
+			<span class="demo-contact__status">
+				<span class="demo-contact__status-dot" aria-hidden="true"></span>
+				Replies same day
 			</span>
 		</div>
 
-		<div>
-			<div class="demo-hero__sched-days-label">Day</div>
-			<div class="demo-hero__sched-days">
-				{
-					days.map((d) => (
-						<button
-							type="button"
-							class={`demo-hero__sched-day ${d.state ? `demo-hero__sched-day--${d.state}` : ""}`}
-							disabled={d.state === "full"}
-						>
-							<span class="demo-hero__sched-day-dow">{d.dow}</span>
-							<span class="demo-hero__sched-day-num">{d.num}</span>
-						</button>
-					))
-				}
+		<div class="demo-contact__rule" aria-hidden="true"></div>
+
+		<form
+			class="demo-form"
+			method="post"
+			novalidate
+			data-interest-form
+			data-leads-url={LEADS_URL}
+		>
+			<div class="demo-form__row demo-form__row--split">
+				<label class="demo-form__field">
+					<span class="demo-form__label">Your name</span>
+					<input type="text" name="contact_name" required maxlength="200" class="demo-form__input" autocomplete="name" data-field="contact_name" />
+					<span class="demo-form__err" data-err-for="contact_name"></span>
+				</label>
+				<label class="demo-form__field">
+					<span class="demo-form__label">Your role <span class="demo-form__label-opt">(optional)</span></span>
+					<select name="role" class="demo-form__input demo-form__input--select">
+						<option value="">Choose…</option>
+						<option>Secretary</option>
+						<option>Treasurer</option>
+						<option>President</option>
+						<option>Committee member</option>
+						<option>Club manager</option>
+						<option>Other</option>
+					</select>
+				</label>
+			</div>
+
+			<label class="demo-form__field">
+				<span class="demo-form__label">Club name</span>
+				<input type="text" name="club_name" required maxlength="200" class="demo-form__input" data-field="club_name" />
+				<span class="demo-form__err" data-err-for="club_name"></span>
+			</label>
+
+			<div class="demo-form__row demo-form__row--split">
+				<label class="demo-form__field">
+					<span class="demo-form__label">Members <span class="demo-form__label-opt">(optional)</span></span>
+					<select name="members_estimate" class="demo-form__input demo-form__input--select">
+						<option value="">Choose…</option>
+						<option value="under_50">Under 50</option>
+						<option value="50_to_150">50 – 150</option>
+						<option value="150_to_500">150 – 500</option>
+						<option value="500_plus">500+</option>
+					</select>
+				</label>
+				<label class="demo-form__field">
+					<span class="demo-form__label">Region <span class="demo-form__label-opt">(optional)</span></span>
+					<input type="text" name="region" maxlength="100" class="demo-form__input" placeholder="Wellington, Hutt Valley…" />
+				</label>
+			</div>
+
+			<div class="demo-form__row demo-form__row--split">
+				<label class="demo-form__field">
+					<span class="demo-form__label">Email</span>
+					<input type="email" name="email" required maxlength="200" class="demo-form__input" autocomplete="email" data-field="email" />
+					<span class="demo-form__err" data-err-for="email"></span>
+				</label>
+				<label class="demo-form__field">
+					<span class="demo-form__label">Phone <span class="demo-form__label-opt">(optional)</span></span>
+					<input type="tel" name="phone" maxlength="50" class="demo-form__input" autocomplete="tel" />
+				</label>
+			</div>
+
+			<label class="demo-form__field">
+				<span class="demo-form__label">What's on your mind? <span class="demo-form__label-opt">(optional)</span></span>
+				<textarea name="notes" rows="3" maxlength="1000" class="demo-form__input demo-form__input--textarea" placeholder="Venue hire, catering, honour board import — anything we should know upfront."></textarea>
+			</label>
+
+			<div class="demo-form__banner" data-form-banner hidden></div>
+
+			<div class="demo-form__foot">
+				<button type="submit" class="btn btn--dark demo-form__submit" data-submit>Register interest →</button>
+				<span class="demo-form__privacy">We'll only reply about Torny — no lists, no sharing.</span>
+			</div>
+		</form>
+
+		<div class="demo-form__success" data-form-success hidden>
+			<span class="demo-form__success-icon" aria-hidden="true">
+				<svg width="24" height="24" viewBox="0 0 24 24">
+					<path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+			</span>
+			<div class="demo-form__success-text">
+				<span class="demo-form__success-title">Got it. Talk soon.</span>
+				<span class="demo-form__success-body">Your note's on the way to Neville. Expect a reply the same day — a real one, from a real human.</span>
 			</div>
 		</div>
 
-		<div>
-			<div class="demo-hero__sched-days-label" style="margin-bottom: 10px;">Time · Wed 5 Nov</div>
-			<div class="demo-hero__sched-slots">
-				{
-					slots.map((s) => (
-						<button
-							type="button"
-							class={`demo-hero__sched-slot ${s.state ? `demo-hero__sched-slot--${s.state}` : ""}`}
-						>
-							<span class="demo-hero__sched-slot-time">{s.time}</span>
-							<span class="demo-hero__sched-slot-span">{s.span}</span>
-						</button>
-					))
-				}
-			</div>
-		</div>
+		<div class="demo-contact__rule" aria-hidden="true"></div>
 
-		<div class="demo-hero__sched-cta">
-			<div class="demo-hero__sched-confirmation">
-				<span class="demo-hero__sched-confirmation-label">Selected</span>
-				<span class="demo-hero__sched-confirmation-value">Wed 5 Nov · 10:00 am</span>
+		<div class="demo-contact__alt">
+			<span class="demo-contact__alt-k">Rather talk?</span>
+			<div class="demo-contact__alt-row">
+				<a href="tel:+64421426168" class="demo-contact__alt-link">
+					<span aria-hidden="true">☎</span>
+					0421 426 168
+				</a>
+				<a href="mailto:nev@torny.co" class="demo-contact__alt-link">
+					<span aria-hidden="true">✉</span>
+					nev@torny.co
+				</a>
 			</div>
-			<a href="#confirm" class="btn btn--dark">Confirm &amp; next →</a>
 		</div>
 	</aside>
 </section>
+
+<script is:inline>
+	(function () {
+		const form = document.querySelector("[data-interest-form]");
+		if (!form) return;
+		const endpoint = form.dataset.leadsUrl;
+		const submit = form.querySelector("[data-submit]");
+		const banner = form.querySelector("[data-form-banner]");
+		const success = document.querySelector("[data-form-success]");
+
+		const COOLDOWN_MS = 60_000;
+		let lastSubmit = 0;
+		const submitLabel = submit.textContent;
+
+		function clearErrors() {
+			form.querySelectorAll(".demo-form__err").forEach((el) => (el.textContent = ""));
+			form
+				.querySelectorAll(".demo-form__field--invalid")
+				.forEach((el) => el.classList.remove("demo-form__field--invalid"));
+			banner.hidden = true;
+			banner.textContent = "";
+			banner.className = "demo-form__banner";
+		}
+
+		function setFieldError(name, code) {
+			const input = form.querySelector(`[data-field="${name}"]`);
+			const msg = form.querySelector(`[data-err-for="${name}"]`);
+			if (!input || !msg) return;
+			input.closest(".demo-form__field")?.classList.add("demo-form__field--invalid");
+			msg.textContent = codeToMessage(code, name);
+		}
+
+		function codeToMessage(code, name) {
+			switch (code) {
+				case "required":
+					return "Please fill this in.";
+				case "too_short":
+					return "A bit longer, please.";
+				case "too_long":
+					return "A bit shorter, please.";
+				case "invalid_format":
+					return name === "email" ? "That doesn't look like a valid email." : "Doesn't look right.";
+				case "invalid_enum":
+					return "Please pick one of the options.";
+				default:
+					return "Please check this field.";
+			}
+		}
+
+		function setBanner(kind, text) {
+			banner.hidden = false;
+			banner.textContent = text;
+			banner.className = `demo-form__banner demo-form__banner--${kind}`;
+		}
+
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			clearErrors();
+
+			const now = Date.now();
+			const waitLeft = Math.ceil((lastSubmit + COOLDOWN_MS - now) / 1000);
+			if (waitLeft > 0) {
+				setBanner("rate", `Give it ${waitLeft}s before trying again.`);
+				return;
+			}
+
+			const fd = new FormData(form);
+			const role = (fd.get("role") || "").toString().trim();
+			const message = (fd.get("notes") || "").toString().trim();
+			const notes = role ? (message ? `Role: ${role}\n\n${message}` : `Role: ${role}`) : message;
+
+			const body = {
+				club_name: (fd.get("club_name") || "").toString().trim(),
+				contact_name: (fd.get("contact_name") || "").toString().trim(),
+				email: (fd.get("email") || "").toString().trim().toLowerCase(),
+				source: "demo-page",
+			};
+			const phone = (fd.get("phone") || "").toString().trim();
+			if (phone) body.phone = phone;
+			const region = (fd.get("region") || "").toString().trim();
+			if (region) body.region = region;
+			const members = (fd.get("members_estimate") || "").toString().trim();
+			if (members) body.members_estimate = members;
+			if (notes) body.notes = notes;
+
+			submit.disabled = true;
+			submit.textContent = "Sending…";
+			lastSubmit = now;
+
+			try {
+				const res = await fetch(endpoint, {
+					method: "POST",
+					headers: { "Content-Type": "application/json" },
+					body: JSON.stringify(body),
+				});
+				let json = {};
+				try {
+					json = await res.json();
+				} catch {}
+
+				if (res.ok && json.status === "success") {
+					form.hidden = true;
+					success.hidden = false;
+					success.scrollIntoView({ behavior: "smooth", block: "nearest" });
+					return;
+				}
+
+				if (res.status === 400 && json.code === "validation_failed" && json.fields) {
+					for (const [name, code] of Object.entries(json.fields)) setFieldError(name, code);
+					setBanner("error", json.message || "Please check the highlighted fields.");
+				} else if (res.status === 429) {
+					setBanner("rate", json.message || "You've just sent this — give it a minute before trying again.");
+				} else {
+					setBanner(
+						"error",
+						(json.message || "Something went wrong.") + " You can also email nev@torny.co or call 0421 426 168.",
+					);
+				}
+			} catch (err) {
+				setBanner(
+					"error",
+					"Couldn't reach the server. You can also email nev@torny.co or call 0421 426 168.",
+				);
+			} finally {
+				submit.disabled = false;
+				submit.textContent = submitLabel;
+			}
+		});
+	})();
+</script>
